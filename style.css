@@ -121,6 +121,15 @@ section {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    contain: layout style;
+}
+
+/* Pause offscreen section animations to preserve 60fps compositor budget */
+section.section-paused,
+section.section-paused *,
+section.section-paused *::before,
+section.section-paused *::after {
+    animation-play-state: paused !important;
 }
 
 /* --- NAVIGATION --- */
@@ -336,9 +345,7 @@ body.scroll-up .scroll-nav::before {
     font-size: 0.7rem;
     font-weight: 600;
     color: var(--neon-cyan);
-    background: rgba(5, 10, 20, 0.94);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(5, 10, 20, 0.96);
     padding: 5px 11px;
     border: 1px solid rgba(0, 210, 255, 0.42);
     border-right: 2px solid var(--neon-cyan);
@@ -443,35 +450,29 @@ body.scroll-up .scroll-nav::before {
 .fade-right,
 .zoom-in {
     transition:
-        opacity 1.0s ease-out,
-        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
-        /* "Drift to stop" easing */
-        filter 1.0s ease-out;
+        opacity 0.85s ease-out,
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
 }
 
 .fade-up {
     opacity: 0;
-    transform: translateY(80px) scale(0.95);
-    filter: blur(4px);
+    transform: translateY(60px) scale(0.96);
 }
 
 .fade-left {
     opacity: 0;
-    transform: translateX(-80px) scale(0.95);
-    filter: blur(4px);
+    transform: translateX(-60px) scale(0.96);
 }
 
 .fade-right {
     opacity: 0;
-    transform: translateX(80px) scale(0.95);
-    filter: blur(4px);
+    transform: translateX(60px) scale(0.96);
 }
 
 .zoom-in {
     opacity: 0;
-    transform: scale(0.5);
-    filter: blur(5px);
+    transform: scale(0.85);
 }
 
 /* Visibility State */
@@ -481,7 +482,6 @@ body.scroll-up .scroll-nav::before {
 .zoom-in.visible {
     opacity: 1;
     transform: none;
-    filter: none;
     will-change: auto;
 }
 
@@ -492,29 +492,24 @@ body.scroll-up .scroll-nav::before {
     .fade-right,
     .zoom-in {
         transition:
-            opacity 0.6s ease-out,
-            transform 0.6s ease-out,
-            filter 0.6s ease-out;
+            opacity 0.55s ease-out,
+            transform 0.55s ease-out;
     }
 
     .zoom-in {
-        transform: scale(0.9);
-        filter: blur(4px);
+        transform: scale(0.92);
     }
 
     .fade-up {
-        transform: translateY(30px);
-        filter: blur(4px);
+        transform: translateY(28px);
     }
 
     .fade-left {
-        transform: translateX(-30px);
-        filter: blur(4px);
+        transform: translateX(-28px);
     }
 
     .fade-right {
-        transform: translateX(30px);
-        filter: blur(4px);
+        transform: translateX(28px);
     }
 }
 
@@ -952,7 +947,6 @@ section .container {
     background-position: 0 center;
     animation: planetAxialSpin var(--spin-speed) linear infinite;
     mix-blend-mode: normal;
-    filter: contrast(1.12) saturate(1.18);
     pointer-events: none;
     z-index: 1;
 }
@@ -1387,7 +1381,6 @@ section .container {
     box-shadow:
         0 0 20px rgba(0, 0, 0, 0.6),
         inset 0 0 15px rgba(100, 220, 255, 0.05);
-    backdrop-filter: blur(5px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1585,7 +1578,6 @@ model-viewer {
     width: 100%;
     height: 100%;
     --poster-color: transparent;
-    filter: drop-shadow(0 0 20px rgba(0, 210, 255, 0.2));
 }
 
 #about .top-section {
@@ -1611,9 +1603,7 @@ model-viewer {
     position: absolute;
     top: 24px;
     right: -10px;
-    background: linear-gradient(135deg, rgba(8, 18, 38, 0.94) 0%, rgba(5, 12, 26, 0.96) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: linear-gradient(135deg, rgba(8, 18, 38, 0.96) 0%, rgba(5, 12, 26, 0.98) 100%);
     border: 1px solid rgba(0, 210, 255, 0.65);
     color: #dbe4ff;
     padding: 11px 18px;
@@ -1665,8 +1655,7 @@ model-viewer {
 
 /* Holographic Card Designs */
 .holograph-card {
-    background: linear-gradient(135deg, rgba(8, 15, 30, 0.8) 0%, rgba(10, 20, 40, 0.4) 100%);
-    backdrop-filter: blur(16px);
+    background: linear-gradient(135deg, rgba(8, 15, 30, 0.92) 0%, rgba(10, 20, 40, 0.86) 100%);
     border-radius: 12px;
     padding: 30px;
     position: relative;
@@ -1918,8 +1907,7 @@ model-viewer {
     color: var(--neon-blue);
     font-family: 'Orbitron', sans-serif;
     text-decoration: none;
-    background: rgba(0, 210, 255, 0.05);
-    backdrop-filter: blur(10px);
+    background: rgba(5, 16, 34, 0.88);
     clip-path: polygon(15px 0%, 100% 0%, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0% 100%, 0% 15px);
     transition: all 0.35s ease;
     position: relative;
@@ -2462,9 +2450,7 @@ model-viewer {
     background:
         radial-gradient(circle at 88% 12%, rgba(0, 210, 255, 0.12) 0%, transparent 48%),
         radial-gradient(circle at 12% 88%, rgba(189, 0, 255, 0.08) 0%, transparent 52%),
-        linear-gradient(165deg, rgba(8, 16, 34, 0.95) 0%, rgba(4, 8, 20, 0.98) 100%);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+        linear-gradient(165deg, rgba(8, 16, 34, 0.96) 0%, rgba(4, 8, 20, 0.99) 100%);
     border: 1px solid rgba(0, 210, 255, 0.32);
     border-top: 2px solid var(--sk-accent);
     box-shadow:
@@ -2490,6 +2476,8 @@ model-viewer {
 
 #skills .skill-info-card.open {
     opacity: 1;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     /* Sits cleanly in front of the 3D orbital system in orthographic space */
     transform: translateZ(720px) scale(1.12);
     pointer-events: all;
@@ -3085,7 +3073,6 @@ model-viewer {
     background-size: 50% 100%;
     background-repeat: repeat-x;
     background-position: 0 center;
-    filter: contrast(1.12) saturate(1.18);
     animation: planetAxialSpin 14s linear infinite;
     z-index: 1;
 }
@@ -3378,9 +3365,8 @@ model-viewer {
     height: 540px;
     transform: translate(-50%, -45%);
     background:
-        radial-gradient(ellipse at 35% 50%, rgba(0, 210, 255, 0.09) 0%, transparent 55%),
-        radial-gradient(ellipse at 65% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 55%);
-    filter: blur(40px);
+        radial-gradient(ellipse at 35% 50%, rgba(0, 210, 255, 0.08) 0%, transparent 62%),
+        radial-gradient(ellipse at 65% 50%, rgba(168, 85, 247, 0.07) 0%, transparent 62%);
     pointer-events: none;
     z-index: 0;
 }
@@ -3449,9 +3435,7 @@ model-viewer {
     gap: 8px;
     background:
         radial-gradient(110% 130% at 50% 0%, rgba(0, 210, 255, 0.1) 0%, transparent 60%),
-        rgba(8, 15, 32, 0.76);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+        rgba(8, 15, 32, 0.92);
     border: 1px solid rgba(0, 210, 255, 0.22);
     color: var(--text-secondary);
     padding: 8px 18px;
@@ -3584,9 +3568,7 @@ model-viewer {
     background:
         radial-gradient(circle at 90% 12%, rgba(0, 224, 255, 0.09) 0%, transparent 45%),
         radial-gradient(circle at 12% 88%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
-        linear-gradient(145deg, rgba(6, 14, 32, 0.94) 0%, rgba(4, 8, 20, 0.97) 100%);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+        linear-gradient(145deg, rgba(6, 14, 32, 0.97) 0%, rgba(4, 8, 20, 0.99) 100%);
     clip-path: polygon(
         0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px,
         100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px)
@@ -3595,8 +3577,7 @@ model-viewer {
     transition:
         transform 0.58s cubic-bezier(0.16, 1, 0.3, 1),
         opacity 0.45s ease,
-        filter 0.45s ease;
-    will-change: transform, opacity;
+        visibility 0.45s ease;
 }
 
 .mission-carousel-card::after {
@@ -3631,7 +3612,6 @@ model-viewer {
     border-color: var(--card-accent);
     pointer-events: none;
     z-index: 5;
-    filter: drop-shadow(0 0 6px var(--card-accent));
 }
 .mc-corner.tl { top: 4px; left: 4px; border-top: 2px solid; border-left: 2px solid; }
 .mc-corner.tr { top: 4px; right: 4px; border-top: 2px solid; border-right: 2px solid; }
@@ -3642,36 +3622,36 @@ model-viewer {
 .mission-carousel-card[data-pos="center"] {
     transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
     opacity: 1;
+    visibility: visible;
     z-index: 5;
     pointer-events: auto;
-    filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.78));
 }
 
 .mission-carousel-card[data-pos="prev"] {
     transform: translate3d(-54%, 0, -180px) rotateY(20deg) scale(0.82);
     opacity: 0.44;
+    visibility: visible;
     z-index: 3;
     cursor: pointer;
     pointer-events: auto;
-    filter: brightness(0.72) saturate(0.82);
 }
 
 .mission-carousel-card[data-pos="next"] {
     transform: translate3d(54%, 0, -180px) rotateY(-20deg) scale(0.82);
     opacity: 0.44;
+    visibility: visible;
     z-index: 3;
     cursor: pointer;
     pointer-events: auto;
-    filter: brightness(0.72) saturate(0.82);
 }
 
 .mission-carousel-card[data-pos="prev"]:hover,
 .mission-carousel-card[data-pos="next"]:hover {
-    opacity: 0.74;
-    filter: brightness(0.92) saturate(1);
+    opacity: 0.78;
 }
 
 .mission-carousel-card[data-pos="hidden-left"] {
+    display: none;
     transform: translate3d(-85%, 0, -340px) rotateY(28deg) scale(0.65);
     opacity: 0;
     z-index: 1;
@@ -3679,10 +3659,15 @@ model-viewer {
 }
 
 .mission-carousel-card[data-pos="hidden-right"] {
+    display: none;
     transform: translate3d(85%, 0, -340px) rotateY(-28deg) scale(0.65);
     opacity: 0;
     z-index: 1;
     pointer-events: none;
+}
+
+.mission-carousel-card:not([data-pos="center"]) * {
+    animation-play-state: paused !important;
 }
 
 /* Split Horizontal Layout Inside Wide Carousel Card */
@@ -3711,12 +3696,8 @@ model-viewer {
 .mc-viewport::before {
     content: '';
     position: absolute;
-    inset: -14px;
-    background-image: var(--mc-img);
-    background-size: cover;
-    background-position: center;
-    filter: blur(20px) brightness(0.36) saturate(1.25);
-    transform: scale(1.08);
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 224, 255, 0.13) 0%, rgba(168, 85, 247, 0.08) 45%, transparent 75%);
     z-index: 0;
     pointer-events: none;
 }
@@ -3729,7 +3710,6 @@ model-viewer {
     object-fit: contain;
     object-position: center center;
     padding: 12px;
-    filter: saturate(1.06) contrast(1.02) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.78));
     transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -3782,10 +3762,9 @@ model-viewer {
     align-items: center;
     gap: 7px;
     padding: 4px 10px 4px 6px;
-    background: rgba(4, 9, 22, 0.88);
+    background: rgba(4, 9, 22, 0.94);
     border: 1px solid rgba(0, 224, 255, 0.35);
     border-radius: 999px;
-    backdrop-filter: blur(8px);
     font-family: 'Orbitron', 'Share Tech Mono', monospace;
     font-size: 0.56rem;
     font-weight: 700;
@@ -3801,7 +3780,6 @@ model-viewer {
     background-repeat: repeat-x;
     background-size: 200% 100%;
     background-position: 0% 50%;
-    animation: miniPlanetSpin 14s linear infinite;
     box-shadow:
         inset -3px -2px 5px rgba(0, 0, 0, 0.85),
         inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.38),
@@ -3990,9 +3968,7 @@ model-viewer {
     padding: 8px 18px;
     background:
         radial-gradient(120% 140% at 50% 0%, rgba(0, 210, 255, 0.22) 0%, transparent 60%),
-        linear-gradient(180deg, rgba(10, 20, 40, 0.9) 0%, rgba(5, 7, 10, 0.96) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+        linear-gradient(180deg, rgba(10, 20, 40, 0.96) 0%, rgba(5, 7, 10, 0.98) 100%);
     border: 1px solid rgba(0, 210, 255, 0.48);
     border-radius: 999px;
     color: #ffffff;
@@ -4095,9 +4071,7 @@ model-viewer {
     border-radius: 50%;
     background:
         radial-gradient(circle at 50% 20%, rgba(0, 210, 255, 0.22) 0%, transparent 65%),
-        rgba(8, 15, 32, 0.88);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+        rgba(8, 15, 32, 0.95);
     border: 1px solid rgba(0, 210, 255, 0.35);
     display: flex;
     align-items: center;
@@ -4126,9 +4100,7 @@ model-viewer {
     align-items: center;
     gap: 9px;
     padding: 7px 14px;
-    background: rgba(6, 12, 26, 0.78);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(6, 12, 26, 0.92);
     border: 1px solid rgba(148, 163, 184, 0.18);
     border-radius: 999px;
 }
@@ -4473,8 +4445,6 @@ model-viewer {
 
 .asteroid-body .body-texture {
     background-image: url('assets/images/planets/mercury.jpg');
-    filter: contrast(1.12) brightness(0.95);
-    animation: planetSpinEquirect 26s linear infinite;
 }
 
 .asteroid-body .body-glow {
@@ -4508,8 +4478,6 @@ model-viewer {
 
 .moon-body .body-texture {
     background-image: url('assets/images/planets/moon.jpg');
-    filter: contrast(1.1) brightness(1.02) hue-rotate(-10deg);
-    animation: planetSpinEquirect 22s linear infinite;
 }
 
 .moon-body .body-glow {
@@ -4576,8 +4544,6 @@ model-viewer {
 
 .planet-body-j .body-texture {
     background-image: url('assets/images/planets/earth.jpg');
-    filter: saturate(1.25) contrast(1.08);
-    animation: planetSpinEquirect 18s linear infinite;
 }
 
 /* Atmosphere haze */
@@ -4641,8 +4607,6 @@ model-viewer {
         radial-gradient(circle at 35% 30%, rgba(255, 250, 220, 0.85) 0%, rgba(255, 190, 0, 0.55) 45%, rgba(220, 68, 0, 0.75) 100%),
         url('assets/images/planets/venus.jpg');
     background-blend-mode: overlay;
-    filter: saturate(1.6) contrast(1.15) brightness(1.1);
-    animation: planetSpinEquirect 16s linear infinite;
 }
 
 .star-body .body-shading {
@@ -5220,9 +5184,7 @@ model-viewer {
     --ch-bg-tint: rgba(0, 210, 255, 0.08);
     background:
         radial-gradient(circle at 0% 50%, var(--ch-bg-tint) 0%, transparent 70%),
-        linear-gradient(155deg, rgba(8, 15, 30, 0.78) 0%, rgba(4, 9, 20, 0.88) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+        linear-gradient(155deg, rgba(8, 15, 30, 0.94) 0%, rgba(4, 9, 20, 0.96) 100%);
     border: 1px solid rgba(0, 210, 255, 0.22);
     border-left: 3px solid var(--ch-accent);
     padding: 15px 18px;
@@ -5516,9 +5478,7 @@ model-viewer {
     width: 100%;
     background:
         radial-gradient(circle at 85% 0%, var(--gh-accent-soft), transparent 52%),
-        linear-gradient(160deg, rgba(9, 15, 26, 0.96) 0%, rgba(5, 9, 18, 0.98) 100%);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+        linear-gradient(160deg, rgba(9, 15, 26, 0.97) 0%, rgba(5, 9, 18, 0.99) 100%);
     border: 1px solid transparent;
     border-radius: 14px;
     max-height: 0;
@@ -5576,6 +5536,8 @@ model-viewer {
     margin-top: 18px;
     padding: 20px 22px 16px;
     border-color: var(--gh-accent-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     overflow: visible;
     box-shadow:
         0 24px 60px rgba(0, 0, 0, 0.78),
@@ -6191,8 +6153,7 @@ model-viewer {
     width: 100%;
     max-width: 780px;
     margin: 0 auto;
-    background: rgba(6, 12, 24, 0.55);
-    backdrop-filter: blur(14px);
+    background: rgba(6, 12, 24, 0.92);
     border: 1px solid rgba(0, 210, 255, 0.22);
     border-radius: 8px;
     position: relative;
@@ -6479,7 +6440,6 @@ model-viewer {
     border-top: 2px solid rgba(0, 255, 255, 0.42);
     border-bottom: 1.5px solid rgba(56, 189, 248, 0.08);
     transform: rotate(-16deg);
-    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.35));
     pointer-events: none;
     z-index: 3;
     animation: orbitPulse 4s ease-in-out infinite alternate;
@@ -6569,30 +6529,51 @@ model-viewer {
     }
 }
 
-/* The 3D Earth Sphere */
+/* The 3D Earth Sphere (GPU-composited equirectangular rotation) */
 .section-banner {
     height: 330px;
     width: 330px;
     flex-shrink: 0;
     position: relative;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    background-image:
-        radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.22) 0%, transparent 42%),
-        url("assets/images/planets/earth.jpg");
-    background-repeat: no-repeat, repeat-x;
-    background-size: 100% 100%, 660px 330px;
-    background-position: center, 0 0;
     border-radius: 50%;
-    animation: earthRotate 32s linear infinite;
-    /* Multi-layered 3D atmosphere & night-side terminator shading */
     box-shadow:
         0 0 40px rgba(0, 210, 255, 0.42),
-        0 0 85px rgba(0, 95, 255, 0.22),
+        0 0 85px rgba(0, 95, 255, 0.22);
+    z-index: 2;
+}
+
+.earth-sphere-clip {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #071e3d;
+}
+
+.earth-sphere-map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background-image: url("assets/images/planets/earth.jpg");
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+    animation: planetAxialSpin 32s linear infinite;
+    will-change: transform;
+}
+
+.earth-sphere-shade {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.22) 0%, transparent 45%);
+    box-shadow:
         -12px -4px 18px rgba(195, 244, 255, 0.82) inset,
         26px 4px 36px #000000 inset,
-        330px 0px 44px #00000066 inset,
-        195px 0px 38px #000000aa inset;
-    z-index: 2;
+        110px 0px 44px rgba(0, 0, 0, 0.52) inset;
+    pointer-events: none;
 }
 
 .earth-atmosphere-halo {
@@ -6601,15 +6582,6 @@ model-viewer {
     border-radius: 50%;
     background: radial-gradient(circle, transparent 60%, rgba(0, 210, 255, 0.16) 72%, transparent 82%);
     pointer-events: none;
-}
-
-@keyframes earthRotate {
-    0% {
-        background-position: center, 0 0;
-    }
-    100% {
-        background-position: center, 660px 0;
-    }
 }
 
 /* Planetary Telemetry Caption Pill below Earth */
@@ -6623,9 +6595,7 @@ model-viewer {
     gap: 8px;
     padding: 5px 14px;
     border-radius: 999px;
-    background: rgba(5, 11, 24, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(5, 11, 24, 0.94);
     border: 1px solid rgba(0, 224, 255, 0.35);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 15px rgba(0, 210, 255, 0.15);
     z-index: 5;
@@ -6771,9 +6741,7 @@ model-viewer {
     inset: 0;
     width: 100%;
     height: 100dvh;
-    background: rgba(3, 6, 14, 0.88);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    background: rgba(3, 6, 14, 0.92);
     z-index: 2001;
     display: flex;
     justify-content: center;
@@ -6790,6 +6758,8 @@ model-viewer {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 /* Subtle sci-fi telemetry grid & nebula glow behind the HUD panel */
@@ -7700,8 +7670,6 @@ model-viewer {
     letter-spacing: 2px;
     text-transform: uppercase;
     text-decoration: none;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 0 20px rgba(0, 210, 255, 0.1);
     transition: all 0.4s ease;
     overflow: hidden;
@@ -8083,9 +8051,7 @@ model-viewer {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: rgba(5, 7, 10, 0.82);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    background-color: rgba(5, 7, 10, 0.96);
     background-image: radial-gradient(circle at 50% 50%, rgba(255, 120, 0, 0.04) 0%, rgba(189, 0, 255, 0.03) 50%, transparent 100%);
     z-index: 99999;
     display: flex;
@@ -8757,9 +8723,7 @@ section:not(#home)::before {
 .space-telemetry-footer {
     width: 100%;
     border-top: 1px solid rgba(0, 210, 255, 0.18);
-    background: linear-gradient(180deg, rgba(5, 9, 18, 0.65) 0%, rgba(3, 5, 10, 0.95) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: linear-gradient(180deg, rgba(5, 9, 18, 0.92) 0%, rgba(3, 5, 10, 0.98) 100%);
     padding: 18px 24px;
     position: relative;
     z-index: 10;
@@ -8961,7 +8925,6 @@ model-viewer,
     position: relative;
     width: 132px;
     height: 96px;
-    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 14px rgba(0, 224, 255, 0.3));
     animation: stationHoverFloat 4.2s ease-in-out infinite;
 }
 
@@ -9058,9 +9021,7 @@ model-viewer,
     background:
         radial-gradient(circle at 88% 6%, rgba(0, 224, 255, 0.09) 0%, transparent 45%),
         radial-gradient(circle at 12% 94%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
-        linear-gradient(155deg, rgba(6, 13, 30, 0.97) 0%, rgba(3, 7, 17, 0.99) 100%);
-    backdrop-filter: blur(26px);
-    -webkit-backdrop-filter: blur(26px);
+        linear-gradient(155deg, rgba(6, 13, 30, 0.98) 0%, rgba(3, 7, 17, 0.99) 100%);
     border: 1px solid rgba(0, 224, 255, 0.28);
     clip-path: polygon(
         0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px,
@@ -9080,6 +9041,8 @@ model-viewer,
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0) scale(1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 .ai-panel-grid {

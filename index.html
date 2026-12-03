@@ -10,7 +10,7 @@
     <!-- Favicon -->
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-    <link rel="stylesheet" href="style.css?v=43">
+    <link rel="stylesheet" href="style.css?v=44">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0"
         crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -23,7 +23,7 @@
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"
         crossorigin="anonymous"></script>
     <!-- Lenis Smooth Scroll -->
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"
+    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"
         integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea"
         crossorigin="anonymous"></script>
 </head>
@@ -398,17 +398,6 @@
 
             </div>
         </div>
-
-        <div class="cta-container" id="btnWrapper">
-            <div class="galaxy-button">
-                <button id="btn" class="space-button" data-target="#projects" type="button">
-                    <span class="backdrop"></span>
-                    <span class="galaxy"></span>
-                    <span class="text">EXPLORE MY UNIVERSE &nbsp;<i class="fas fa-rocket"></i></span>
-                </button>
-                <div class="bodydrop"></div>
-            </div>
-        </div>
     </section>
 
     <!-- 2. ABOUT SECTION -->
@@ -418,8 +407,9 @@
 
             <div class="top-section">
                 <div class="astronaut-container zoom-in" id="astronautContainer">
-                    <model-viewer src="assets/models/Astronaut.glb" alt="A 3D model of an astronaut" auto-rotate
-                        camera-controls shadow-intensity="1"
+                    <model-viewer id="astronautModelViewer" data-src="assets/models/Astronaut.glb"
+                        alt="A 3D model of an astronaut" auto-rotate camera-controls shadow-intensity="0.5"
+                        loading="lazy"
                         style="width: 100%; height: 100%; background-color: transparent;" disable-zoom disable-pan>
                     </model-viewer>
 
@@ -516,8 +506,8 @@
                 <div class="info-card holograph-card zoom-in">
                     <div class="info-card-grid"></div>
                     <div class="icon-box"><img src="assets/images/sasha_infinity_neon_logo.png"
-                            alt="Sasha Infinity Neon Logo"
-                            style="width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.75));">
+                            alt="Sasha Infinity Neon Logo" width="34" height="34" loading="lazy" decoding="async"
+                            style="width: 34px; height: 34px; object-fit: contain;">
                     </div>
                     <div class="card-title">Internships &amp; Projects</div>
                     <div class="card-content">
@@ -1155,6 +1145,10 @@
 
                         <!-- 3D Rotating Earth Sphere -->
                         <div class="section-banner">
+                            <div class="earth-sphere-clip" aria-hidden="true">
+                                <div class="earth-sphere-map"></div>
+                                <div class="earth-sphere-shade"></div>
+                            </div>
                             <div class="earth-atmosphere-halo" aria-hidden="true"></div>
 
                             <div id="star-1">
@@ -1266,9 +1260,10 @@
         aria-controls="aiChatPanel">
         <span class="ai-station-halo" aria-hidden="true"></span>
         <div class="ai-launcher-3d-wrap" aria-hidden="true">
-            <model-viewer src="assets/models/SpaceStation.glb" alt="DVLPR 3D Orbital Space Station" auto-rotate
-                rotation-per-second="22deg" camera-orbit="34deg 66deg 108%" field-of-view="30deg" exposure="1.35"
-                shadow-intensity="0.8" interaction-prompt="none" disable-zoom disable-pan
+            <model-viewer id="stationModelViewer" src="assets/models/SpaceStation.glb"
+                alt="DVLPR 3D Orbital Space Station" auto-rotate rotation-per-second="22deg"
+                camera-orbit="34deg 66deg 108%" field-of-view="30deg" exposure="1.35" shadow-intensity="0"
+                interaction-prompt="none" disable-zoom disable-pan loading="lazy"
                 style="width: 100%; height: 100%; background-color: transparent; pointer-events: none;">
             </model-viewer>
         </div>
@@ -1346,7 +1341,7 @@
         <div class="warp-flash"></div>
     </div>
 
-    <script src="script.js?v=21"></script>
+    <script defer src="script.js?v=22"></script>
 </body>
 
 </html>

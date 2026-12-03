@@ -16,12 +16,22 @@ document.addEventListener('DOMContentLoaded', () => {
         infinite: false,
     });
 
+    let lenisRafId = null;
     function raf(time) {
+        if (document.hidden) {
+            lenisRafId = null;
+            return;
+        }
         lenis.raf(time);
-        requestAnimationFrame(raf);
+        lenisRafId = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    lenisRafId = requestAnimationFrame(raf);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !lenisRafId) {
+            lenisRafId = requestAnimationFrame(raf);
+        }
+    });
     // Expose lenis globally if needed
     window.lenis = lenis;
 
@@ -149,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateActiveScroll();
 
     // Select all navigation links (Sidebar + Brand Logo + Top Contact + CTA Buttons + Skill CTA + Mobile Nav)
-    const allNavLinks = document.querySelectorAll('.scroll-nav li, .brand-logo, .nav-contact-btn, .cta-btn, .space-button, .skill-cta-btn, .mobile-nav-links a');
+    const allNavLinks = document.querySelectorAll('.scroll-nav li, .brand-logo, .nav-contact-btn, .cta-btn, .skill-cta-btn, .mobile-nav-links a');
     const warpOverlay = document.getElementById('warp-transition');
 
     allNavLinks.forEach(link => {
@@ -215,6 +225,67 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.fade-up, .fade-left, .fade-right, .zoom-in, section').forEach((el) => {
         observer.observe(el);
     });
+
+    // --- Performance Controller: Pause offscreen sections & WebGL <model-viewer> ---
+    const astronautMv = document.getElementById('astronautModelViewer');
+    const stationMv = document.getElementById('stationModelViewer');
+
+    // Lazy-load 2.8 MB Astronaut GLB only as #about nears the viewport
+    const aboutSec = document.getElementById('about');
+    if (aboutSec && astronautMv && astronautMv.dataset.src) {
+        const modelLoadObserver = new IntersectionObserver((entries, obs) => {
+            if (entries.some(e => e.isIntersecting)) {
+                if (!astronautMv.getAttribute('src')) {
+                    astronautMv.setAttribute('src', astronautMv.dataset.src);
+                }
+                obs.disconnect();
+            }
+        }, { rootMargin: '150px 0px' });
+        modelLoadObserver.observe(aboutSec);
+    }
+
+    // Pause CSS animations on offscreen sections & toggle Astronaut auto-rotate
+    const sectionPerfObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            entry.target.classList.toggle('section-paused', !entry.isIntersecting);
+            if (entry.target.id === 'about' && astronautMv) {
+                if (entry.isIntersecting) {
+                    astronautMv.setAttribute('auto-rotate', '');
+                } else {
+                    astronautMv.removeAttribute('auto-rotate');
+                }
+            }
+        });
+    }, { rootMargin: '160px 0px' });
+
+    sections.forEach(sec => {
+        if (sec.id !== 'home') sec.classList.add('section-paused');
+        sectionPerfObserver.observe(sec);
+    });
+
+    // Pause floating SpaceStation WebGL rotation briefly while actively scrolling
+    if (stationMv) {
+        let scrollResumeTimer = null;
+        window.addEventListener('scroll', () => {
+            if (stationMv.hasAttribute('auto-rotate')) {
+                stationMv.removeAttribute('auto-rotate');
+            }
+            clearTimeout(scrollResumeTimer);
+            scrollResumeTimer = setTimeout(() => {
+                if (!document.hidden) {
+                    stationMv.setAttribute('auto-rotate', '');
+                }
+            }, 180);
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stationMv.removeAttribute('auto-rotate');
+            } else {
+                stationMv.setAttribute('auto-rotate', '');
+            }
+        });
+    }
 
     // --- Astronaut Touch / Click / Hover Name Reveal ---
     const astronautContainer = document.getElementById('astronautContainer');
@@ -743,6 +814,14 @@ document.addEventListener('DOMContentLoaded', () => {
             card.dataset.pos = pos;
             card.setAttribute('aria-hidden', pos !== 'center' ? 'true' : 'false');
 
+            // Lazy-load project image only when card is center or flanking (prev/next)
+            if (pos === 'center' || pos === 'prev' || pos === 'next') {
+                const img = card.querySelector('.mc-viewport img[data-src]');
+                if (img && !img.getAttribute('src')) {
+                    img.src = img.dataset.src;
+                }
+            }
+
             // Only allow focus on interactive buttons inside the active center card
             card.querySelectorAll('a, button').forEach(ctrl => {
                 ctrl.tabIndex = pos === 'center' ? 0 : -1;
@@ -811,7 +890,6 @@ document.addEventListener('DOMContentLoaded', () => {
             // Left Viewport
             const viewport = document.createElement('div');
             viewport.className = 'mc-viewport';
-            viewport.style.setProperty('--mc-img', `url('${p.img}')`);
 
             const scanlines = document.createElement('div');
             scanlines.className = 'scanlines';
@@ -819,9 +897,10 @@ document.addEventListener('DOMContentLoaded', () => {
             viewport.appendChild(scanlines);
 
             const imgEl = document.createElement('img');
-            imgEl.src = p.img;
+            imgEl.dataset.src = p.img;
             imgEl.alt = p.name;
             imgEl.loading = 'lazy';
+            imgEl.decoding = 'async';
             viewport.appendChild(imgEl);
 
             const vignette = document.createElement('div');
@@ -1038,16 +1117,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Live Spacecraft Telemetry Footer Clock (IST) ---
     const footerClockEl = document.getElementById('footerMissionClock');
     if (footerClockEl) {
+        const istFormatter = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
         const updateFooterClock = () => {
-            const now = new Date();
-            const istTime = now.toLocaleTimeString('en-GB', {
-                timeZone: 'Asia/Kolkata',
-                hour12: false,
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            });
-            footerClockEl.textContent = `IST ${istTime}`;
+            if (document.hidden) return;
+            footerClockEl.textContent = `IST ${istFormatter.format(new Date())}`;
         };
         updateFooterClock();
         setInterval(updateFooterClock, 1000);
@@ -1831,47 +1910,6 @@ document.body.addEventListener('keydown', enableAudio, { once: true });
 
 // Shooting stars now handled by #globalStarfield canvas
 
-// --- 10. HERO: Button 3D Tilt Effect ---
-function initButtonTilt() {
-    const wrapper = document.getElementById('btnWrapper');
-    const btn = document.getElementById('btn');
-    const planet = document.querySelector('.saturn-container');
-
-    if (!wrapper || !btn) return;
-
-    wrapper.addEventListener('mousemove', (e) => {
-        const rect = wrapper.getBoundingClientRect();
-        // Calculate mouse position relative to center of button
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-
-        // Sensitivity factor (higher number = less movement)
-        const rotateX = -1 * (y / 5); // Increased sensitivity slightly for smaller button
-        const rotateY = (x / 5);
-
-        // Apply rotation to button
-        btn.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-
-        // Move planet slightly differently for 3D parallax depth
-        // Maintain the base rotation (20deg) + parallax translation
-        if (planet) {
-            planet.style.transform = `rotate(20deg) translate(${x * 0.1}px, ${y * 0.1}px)`;
-        }
-    });
-
-    // Reset positions when mouse leaves the area
-    wrapper.addEventListener('mouseleave', () => {
-        btn.style.transform = 'rotateX(0) rotateY(0)';
-        if (planet) {
-            planet.style.transform = 'rotate(20deg) translate(0, 0)';
-        }
-    });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    initButtonTilt();
-});
-
 // --- 11. STELLAR TRAJECTORY: Warp Trail Particle Canvas ---
 function initWarpTrail() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1949,26 +1987,22 @@ function initWarpTrail() {
             color: color,
             curve: (Math.random() - 0.5) * 60,
             trail: [],
-            maxTrail: 12 + Math.floor(Math.random() * 8)
+            maxTrail: 8
         };
     }
 
     function updateAndDraw() {
-        if (!isVisible) {
+        if (!isVisible || document.hidden) {
             animationId = null;
             return;
-        }
-
-        if (canvas.width !== section.offsetWidth || canvas.height !== section.offsetHeight) {
-            resizeCanvas();
         }
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         const positions = cachedPositions;
 
-        // Spawn new particles
-        if (particles.length < 30 && Math.random() > 0.85) {
+        // Spawn new particles (capped at 16 to keep GPU/2D canvas light)
+        if (particles.length < 16 && Math.random() > 0.85) {
             const p = createParticle(positions);
             if (p) particles.push(p);
         }
@@ -2112,23 +2146,17 @@ function initSpaceLoader() {
         window.lenis.stop();
     }
 
-    // Fallback if window already loaded
-    if (document.readyState === 'complete') {
+    // Fast non-blocking boot sequence once DOM is interactive
+    if (document.readyState !== 'loading') {
         isFullyLoaded = true;
     } else {
-        window.addEventListener('load', () => {
+        document.addEventListener('DOMContentLoaded', () => {
             isFullyLoaded = true;
-        });
+        }, { once: true });
     }
 
     function animateProgress() {
-        let increment = Math.floor(Math.random() * 3) + 1; // 1% to 3% increments
-
-        // Slow down near completion (90%) if assets are still loading
-        if (currentPercent >= 88 && !isFullyLoaded) {
-            increment = 0.3; // Crawl forward to allow load event
-        }
-
+        const increment = isFullyLoaded ? 6 : 3;
         currentPercent = Math.min(100, currentPercent + increment);
 
         // Print progress
@@ -2144,28 +2172,21 @@ function initSpaceLoader() {
         }
 
         if (currentPercent < 100) {
-            const delay = Math.random() * 40 + 20; // 20ms to 60ms delay for natural pacing
-            setTimeout(animateProgress, delay);
+            setTimeout(animateProgress, 18);
         } else {
-            // Loader reached 100% — smooth fade-out without flash animation
+            // Loader reached 100% — unlock scrolling & smooth fade-out immediately
+            loader.classList.add('loaded');
+            if (window.lenis) {
+                window.lenis.start();
+            }
             setTimeout(() => {
-                loader.classList.add('loaded'); // zoom-through + fade
-
-                // Resume Lenis smooth scroll
-                if (window.lenis) {
-                    window.lenis.start();
-                }
-
-                // Remove the loader once transition finishes
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                }, 900);
-            }, 300);
+                loader.style.display = 'none';
+            }, 900);
         }
     }
 
     // Start boot sequence
-    setTimeout(animateProgress, 100);
+    animateProgress();
 }
 
 // Run preloader immediately
@@ -2549,9 +2570,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Automatically fetch live GitHub telemetry on page load and refresh every 2 minutes
-    fetchLiveGitHubTelemetry(true);
-    setInterval(() => fetchLiveGitHubTelemetry(true), 120000);
+    // Defer live GitHub API fetches until #contact approaches the viewport (snapshot is already rendered)
+    const contactSection = document.getElementById('contact');
+    let contactVisible = false;
+    if (contactSection) {
+        const ghObserver = new IntersectionObserver((entries) => {
+            contactVisible = entries.some(e => e.isIntersecting);
+            if (contactVisible) {
+                fetchLiveGitHubTelemetry(false);
+            }
+        }, { rootMargin: '400px 0px' });
+        ghObserver.observe(contactSection);
+    }
+    setInterval(() => {
+        if (!document.hidden && (contactVisible || isPinned)) {
+            fetchLiveGitHubTelemetry(true);
+        }
+    }, 120000);
 
     // --- Hover & Touch / Click State Machine ---
     let isPinned = false;
