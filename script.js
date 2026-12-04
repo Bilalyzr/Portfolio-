@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateActiveScroll();
 
     // Select all navigation links (Sidebar + Brand Logo + Top Contact + CTA Buttons + Skill CTA + Mobile Nav)
-    const allNavLinks = document.querySelectorAll('.scroll-nav li, .brand-logo, .nav-contact-btn, .cta-btn, .skill-cta-btn, .mobile-nav-links a');
+    const allNavLinks = document.querySelectorAll('.scroll-nav li, .brand-logo, .nav-contact-btn, .skill-cta-btn, .mobile-nav-links a');
     const warpOverlay = document.getElementById('warp-transition');
 
     allNavLinks.forEach(link => {
@@ -583,11 +583,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Ensure Uranus & Jupiter have no ring elements even in cached sessions
-    document.querySelectorAll(
-        '.ring-jupiter-faint, .ring-uranus, .sk-uranus-ring, .sk-jupiter-ring, .planet-jupiter .planet-ring, .planet-uranus .planet-ring'
-    ).forEach((ringEl) => ringEl.remove());
-
     // Hero 3D Tech Planets: Click / Enter opens corresponding Skill Telemetry Dossier
     document.querySelectorAll('#home .planet-body[data-skill]').forEach((planetEl) => {
         const triggerPlanetSkill = () => {
@@ -666,6 +661,38 @@ document.addEventListener('DOMContentLoaded', () => {
             preview_url: "https://sashainfinity.com/"
         },
         {
+            id: 9,
+            codename: "INDIA-09",
+            sector: "SECTOR ι-09 · KEPLER NEXUS",
+            planetTex: "assets/images/planets/earth.jpg",
+            accent: "#22d3ee",
+            name: "Sileos — Knowledge Architecture & Interactive Labs",
+            tools: "React, TypeScript, Vite, PostCSS, Tailwind CSS, tailwindcss-animate",
+            category: ["react", "web"],
+            missionClass: "ORBITAL",
+            status: "complete",
+            icon: ["fab fa-react", "fas fa-code", "fas fa-bolt", "fas fa-wind"],
+            brief: "Built a responsive knowledge architecture web platform delivering interactive learning labs, structured courses, and seamless multi-device experiences.",
+            img: "assets/images/sileos.jpg",
+            preview_url: "https://sileos.sashainfinity.com/"
+        },
+        {
+            id: 10,
+            codename: "JULIET-10",
+            sector: "SECTOR κ-10 · LUNA SYNTH",
+            planetTex: "assets/images/planets/uranus.jpg",
+            accent: "#a855f7",
+            name: "Learn With Sasha — AI Personalized Math Tutor",
+            tools: "React, TypeScript, Vite, Tailwind CSS, Node.js",
+            category: ["react", "ai"],
+            missionClass: "SYNTH",
+            status: "complete",
+            icon: ["fab fa-react", "fas fa-code", "fas fa-bolt", "fas fa-wind", "fab fa-node-js"],
+            brief: "Contributed to an AI-powered personalized math learning platform with a 3D interactive tutor that adapts lessons to student interests and solves problems step-by-step.",
+            img: "assets/images/learn_with_sasha.jpg",
+            preview_url: "https://learn.sashainfinity.com/"
+        },
+        {
             id: 4,
             codename: "DELTA-04",
             sector: "SECTOR δ-04 · MARTIAN RELAY",
@@ -741,40 +768,38 @@ document.addEventListener('DOMContentLoaded', () => {
             status: "complete",
             icon: ["fab fa-python", "fas fa-shield-alt", "fas fa-brain", "fab fa-docker"],
             brief: "Developed an AI firewall that detects and blocks prompt-injection attacks on LLM applications using ML classification and behavioral analysis.",
-            img: "assets/images/llm_firewall.png",
+            img: "assets/images/llm_firewall.jpg",
             preview_url: "https://dual-layer-firewalls.vercel.app/"
         },
         {
-            id: 9,
-            codename: "INDIA-09",
-            sector: "SECTOR ι-09 · KEPLER NEXUS",
+            id: 12,
+            codename: "LIMA-12",
+            sector: "SECTOR μ-12 · PULSE RELAY",
             planetTex: "assets/images/planets/earth.jpg",
-            accent: "#22d3ee",
-            name: "Sileos — Knowledge Architecture & Interactive Labs",
-            tools: "React, TypeScript, Vite, PostCSS, Tailwind CSS, tailwindcss-animate",
+            accent: "#10b981",
+            name: "UptimeX - Health & Uptime Monitoring Platform",
+            tools: "Go, React, TypeScript, PostgreSQL, Docker",
             category: ["react", "web"],
-            missionClass: "ORBITAL",
+            missionClass: "MONITOR",
             status: "complete",
-            icon: ["fab fa-react", "fas fa-code", "fas fa-bolt", "fas fa-wind"],
-            brief: "Built a responsive knowledge architecture web platform delivering interactive learning labs, structured courses, and seamless multi-device experiences.",
-            img: "assets/images/sileos.jpg",
-            preview_url: "https://sileos.sashainfinity.com/"
+            icon: ["fas fa-heartbeat", "fab fa-react", "fas fa-database", "fab fa-docker"],
+            brief: "Built a real-time monitoring platform in Go that detects outages and sends email and webhook alerts within 30 seconds of failure, with a live React/TypeScript dashboard monitoring 1,000+ concurrent endpoints.",
+            img: "assets/images/uptimex.jpg"
         },
         {
-            id: 10,
-            codename: "JULIET-10",
-            sector: "SECTOR κ-10 · LUNA SYNTH",
-            planetTex: "assets/images/planets/uranus.jpg",
-            accent: "#a855f7",
-            name: "Learn With Sasha — AI Personalized Math Tutor",
-            tools: "React, TypeScript, Vite, Tailwind CSS, Node.js",
-            category: ["react", "ai"],
-            missionClass: "SYNTH",
-            status: "complete",
-            icon: ["fab fa-react", "fas fa-code", "fas fa-bolt", "fas fa-wind", "fab fa-node-js"],
-            brief: "Contributed to an AI-powered personalized math learning platform with a 3D interactive tutor that adapts lessons to student interests and solves problems step-by-step.",
-            img: "assets/images/learn_with_sasha.jpg",
-            preview_url: "https://learn.sashainfinity.com/"
+            id: 11,
+            codename: "KILO-11",
+            sector: "SECTOR λ-11 · STRATOS SHIELD",
+            planetTex: "assets/images/planets/mars.jpg",
+            accent: "#00e5ff",
+            name: "SkyShield - AI-Powered Aviation Signal & Spoofing Detection System",
+            tools: "Python, FastAPI, XGBoost, SHAP, React, TypeScript, SQLite, Docker",
+            category: ["python", "ai", "react"],
+            missionClass: "SHIELD",
+            status: "in progress",
+            icon: ["fab fa-python", "fas fa-plane-up", "fas fa-shield-halved", "fab fa-react"],
+            brief: "Built an AI platform that detects spoofed aircraft and GPS signals in realtime using flight-physics checks, multi-source verification, and SHAP explainability, achieving 80% precision, 0% false alarms, and 116.6 ms latency on a simulated ADS-B/GNSS dataset (~32,400 messages).",
+            img: "assets/images/skyshield.jpg"
         }
     ];
 
@@ -1279,8 +1304,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 typescript: 'TypeScript — Used with React, Vite, and Tailwind CSS in Sileos and Learn With Sasha.',
                 tailwind: 'Tailwind CSS & tailwindcss-animate — Used for responsive UI styling in Sileos and Learn With Sasha.',
                 vite: 'Vite & PostCSS — Used as the frontend build toolchain for Sileos and Learn With Sasha.',
-                docker: 'Docker — Used for containerized deployment in THOZHIRPORUL and Dual-Layer AI Firewall.',
-                xgboost: 'XGBoost — Used for prompt-injection ML classification in Dual-Layer AI Firewall.',
+                docker: 'Docker — Used for containerized deployment in THOZHIRPORUL, Dual-Layer AI Firewall, SkyShield, and UptimeX.',
+                xgboost: 'XGBoost — Used for prompt-injection ML classification in Dual-Layer AI Firewall and ADS-B/GNSS spoofing detection in SkyShield.',
+                shap: 'SHAP — Used for explainable AI telemetry in SkyShield aviation spoofing detection.',
+                go: 'Go (Golang) — Used to build UptimeX, a real-time health & uptime monitoring platform tracking 1,000+ concurrent endpoints.',
+                redis: 'Redis — Used for caching and high-availability optimization at Sasha Infinity.',
+                pytorch: 'PyTorch — Listed under core AI/ML frameworks on his resume.',
                 opencv: 'OpenCV & MediaPipe — Used for real-time hand-gesture cursor control (ALPHA-01).',
                 wordpress: 'WordPress & Tutor LMS — Used for e-learning delivery and performance optimization at Sasha Infinity.',
                 figma: 'Figma — Used for UI/UX design on AISCCT Conference, SAST Organization, and Nexora.',
@@ -1424,7 +1453,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 { id: 7, keys: ['thozhirporul', 'industrial', 'gis', 'golf-07'] },
                 { id: 8, keys: ['firewall', 'llm', 'prompt injection', 'prompt-injection', 'xgboost', 'hotel-08'] },
                 { id: 9, keys: ['sileos', 'knowledge architecture', 'india-09'] },
-                { id: 10, keys: ['learn with sasha', 'learnwithsasha', 'math tutor', 'juliet-10'] }
+                { id: 10, keys: ['learn with sasha', 'learnwithsasha', 'math tutor', 'juliet-10'] },
+                { id: 11, keys: ['skyshield', 'aviation', 'spoofing', 'ads-b', 'gnss', 'gps', 'shap', 'kilo-11'] },
+                { id: 12, keys: ['uptimex', 'uptime', 'health monitoring', 'monitoring platform', 'webhook', 'lima-12'] }
             ];
 
             for (const entry of aliases) {
@@ -1442,7 +1473,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // 1. Greetings & Help
             if (/^(hi|hello|hey|yo|hola|namaste|salam|good\s+(morning|afternoon|evening))\b/.test(q) && q.length < 30) {
                 return {
-                    text: `Hello! I'm ASTRA, ${BILAL_DATA.name}'s portfolio assistant. Ask me anything about his internship, 10 projects, tech stack, education, hackathons, certifications, or contact info.`,
+                    text: `Hello! I'm ASTRA, ${BILAL_DATA.name}'s portfolio assistant. Ask me anything about his internship, ${projects.length} projects, tech stack, education, hackathons, certifications, or contact info.`,
                     actions: [
                         { label: 'Internship & Projects', prompt: 'Tell me about his internship at Sasha Infinity' },
                         { label: 'Top Skills', prompt: 'What are his skills?' }
@@ -1456,7 +1487,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     bullets: [
                         { label: 'Profile', value: 'Bio, location, languages, and hiring availability' },
                         { label: 'Internship', value: 'Web Developer Intern at Sasha Infinity (Sasha Infinity, Sileos, Learn With Sasha)' },
-                        { label: 'Projects', value: 'All 10 missions (filter by AI/ML, React, Python, Web, or any tech like Docker/FastAPI)' },
+                        { label: 'Projects', value: `All ${projects.length} missions (filter by AI/ML, React, Python, Web, or any tech like Go/Docker/FastAPI)` },
                         { label: 'Skills & Certs', value: 'Tech stack proficiencies, NPTEL Java, UiPath RPA, Power BI, Cloud' },
                         { label: 'Education & Awards', value: 'MCA/BCA CGPA, SIF Pitch Fest Winner, Zen Code 26 Runner-up, SDG & SIH' }
                     ]
@@ -1513,7 +1544,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 let list = projects;
                 let heading = `Bilal has ${projects.length} featured missions across AI/ML, Full-Stack React, Python, and Web development:`;
 
-                const techTerms = ['react', 'python', 'typescript', 'tailwind', 'vite', 'node', 'express', 'fastapi', 'docker', 'postgres', 'postgresql', 'xgboost', 'scikit', 'opencv', 'mediapipe', 'wordpress', 'figma'];
+                const techTerms = ['react', 'python', 'go', 'typescript', 'tailwind', 'vite', 'node', 'express', 'fastapi', 'docker', 'postgres', 'postgresql', 'xgboost', 'shap', 'scikit', 'opencv', 'mediapipe', 'wordpress', 'figma'];
                 const matchedTech = techTerms.find(t => new RegExp(`\\b${t}\\b`, 'i').test(q));
 
                 if (/\b(ai|ml|machine learning|llm|computer vision)\b/.test(q)) {
