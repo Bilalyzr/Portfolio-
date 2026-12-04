@@ -787,6 +787,22 @@ document.addEventListener('DOMContentLoaded', () => {
             img: "assets/images/uptimex.jpg"
         },
         {
+            id: 13,
+            codename: "MIKE-13",
+            sector: "SECTOR ν-13 · TALENT RADAR",
+            planetTex: "assets/images/planets/jupiter.jpg",
+            accent: "#38bdf8",
+            name: "Automated Job-Screening Agent",
+            tools: "Python, GitHub Actions, REST APIs, HTML, CSS, JavaScript",
+            category: ["python", "ai", "web"],
+            missionClass: "RECON",
+            status: "complete",
+            icon: ["fab fa-python", "fab fa-github", "fas fa-envelope-open-text", "fas fa-briefcase"],
+            brief: "Built an automated Python agent that scans 41 tech and cybersecurity company career portals daily (9,900+ job postings), filtering for India-based fresher and internship roles (0–1 year experience, posted within 60 days) and sending zero-repeat Gmail alerts alongside an auto-updated web dashboard via GitHub Actions.",
+            img: "assets/images/job_screening_agent.jpg",
+            preview_url: "https://bilalyzr.github.io/job-screener/"
+        },
+        {
             id: 11,
             codename: "KILO-11",
             sector: "SECTOR λ-11 · STRATOS SHIELD",
@@ -1455,7 +1471,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 { id: 9, keys: ['sileos', 'knowledge architecture', 'india-09'] },
                 { id: 10, keys: ['learn with sasha', 'learnwithsasha', 'math tutor', 'juliet-10'] },
                 { id: 11, keys: ['skyshield', 'aviation', 'spoofing', 'ads-b', 'gnss', 'gps', 'shap', 'kilo-11'] },
-                { id: 12, keys: ['uptimex', 'uptime', 'health monitoring', 'monitoring platform', 'webhook', 'lima-12'] }
+                { id: 12, keys: ['uptimex', 'uptime', 'health monitoring', 'monitoring platform', 'webhook', 'lima-12'] },
+                { id: 13, keys: ['job-screening', 'job screening', 'job agent', 'fresher job radar', 'job-screener', 'career portal', 'gmail alert', 'github actions', 'mike-13'] }
             ];
 
             for (const entry of aliases) {
